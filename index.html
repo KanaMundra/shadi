@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>मुन्दड़ा परिवार · मंगल परिणयोत्सव</title>
 <meta name="description" content="चि. निशान्त संग सौ. कां. अपेक्षा · सौ. कां. काजल संग चि. राहुल · 30 नवंबर – 5 दिसंबर 2026">
-<meta name="theme-color" content="#5a0f15">
+<meta name="theme-color" content="#fffaf1">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -23,7 +23,7 @@
    PICTURE: a night-maroon hero with a marigold toran, a glowing diya-lit mandap arch and the couple's names
    COLOUR and TYPE: maroon field, marigold and kumkum accents, ivory paper sections; Tiro Devanagari for names, Mukta for text
    LAYOUT: one column on phones; hero, countdown, day-by-day timeline, venues, family contacts dropdown, blessings footer */
-:root{color-scheme:light;--maroon:#7a1820;--night:#4a0b11;--gold:#f2b134;--kumkum:#c62f3a;--paper:#fffaf1;--card:#ffffff;--ink:#2b1114;--muted:#7b5a57;--line:#efdcc4;--leaf:#2f7d32}
+:root{color-scheme:light;--maroon:#7a1820;--plum:#7a1820;--night:#4a0b11;--gold:#f2b134;--pink:#f2b134;--kumkum:#c62f3a;--paper:#fffaf1;--card:#ffffff;--ink:#2b1114;--muted:#7b5a57;--line:#efdcc4;--leaf:#2f7d32}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
@@ -32,24 +32,26 @@ a{color:inherit}
 .wrap{max-width:640px;margin:0 auto;padding:0 18px}
 
 /* hero */
-.hero{position:relative;background:radial-gradient(120% 80% at 50% 0%,#9c2430 0%,var(--maroon) 40%,var(--night) 100%);color:#fff7ea;text-align:center;padding:calc(env(safe-area-inset-top) + 8px) 0 34px;overflow:hidden}
-.toran{display:block;width:100%;height:64px}
-.arch{display:block;width:min(300px,78vw);height:auto;margin:-6px auto 0}
-.blessing{font-size:14px;color:#f6d9a8;letter-spacing:.02em;margin:2px 0 6px}
-.names{font-size:clamp(40px,12vw,60px);line-height:1.05;margin:4px 0 0;color:#ffe7b0;text-wrap:balance}
-.names .amp{display:block;font-size:.42em;color:var(--gold);margin:6px 0 2px}
-.parents{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px auto 0;max-width:460px;font-size:14px;line-height:1.4;color:#f3d6c6}
-.parents b{display:block;color:#fff;font-size:15px}
-.dates{display:inline-block;margin-top:18px;padding:8px 18px;border:1.5px solid rgba(242,177,52,.55);border-radius:999px;font-weight:700;font-size:16px;color:#ffe7b0}
-.place{font-size:15px;color:#f3d6c6;margin-top:6px}
-
-.blessing2{font-size:14px;color:#f3d6c6;margin:0 auto;max-width:420px;line-height:1.4}
-.title{font-size:clamp(38px,11vw,54px);line-height:1.05;margin:6px 0 14px;color:#ffe7b0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:0 auto}
-.pc{display:block;text-decoration:none;color:#fff7ea;border:1.5px solid rgba(242,177,52,.45);border-radius:18px;padding:12px 8px;background:rgba(255,255,255,.06)}
-.pc .n{display:block;font-size:clamp(20px,5.6vw,26px);line-height:1.15;color:#ffe7b0}
-.pc i{display:block;font-style:normal;font-size:13px;color:var(--gold);margin:2px 0}
-.pc small{display:block;margin-top:8px;font-size:12.5px;color:#f3d6c6}
+body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e3cfae' stroke-width='1' opacity='.55'%3E%3Cpath d='M30 70c-14-4-18-24-4-32 14-8 30 6 24 22-4 10-12 14-20 10zm0 0c-6 6-14 8-20 4'/%3E%3Cpath d='M28 58c-6-2-6-10 0-12 6-2 10 4 8 8'/%3E%3Cpath d='M90 30c-12-4-15-20-3-27 12-6 25 5 20 19-3 8-10 11-17 8zm0 0c-5 5-12 7-17 3'/%3E%3Cpath d='M88 20c-5-2-5-9 0-10 5-2 8 3 7 7'/%3E%3Cpath d='M85 95c4-8 14-8 16 0 2 7-6 12-12 8M15 15c5 0 8 5 4 8'/%3E%3C/g%3E%3C/svg%3E") repeat}
+.hero{position:relative;text-align:center;padding:calc(env(safe-area-inset-top) + 18px) 0 26px;overflow:hidden}
+.corner{position:absolute;top:calc(env(safe-area-inset-top) + 4px);width:110px;height:110px;z-index:3;pointer-events:none}
+.corner.l{left:4px}.corner.r{right:4px;transform:scaleX(-1)}
+.archbox{position:relative;width:min(420px,92vw);margin:0 auto}
+.cap{display:block;width:100%;height:auto;margin-bottom:-1px}
+.panel{position:relative;background:linear-gradient(180deg,#9c2430 0%,#7a1820 45%,#4a0b11 100%);color:#fff3e9;padding:6px 18px 74px;overflow:hidden}
+.mandala{position:absolute;left:50%;top:-10px;width:118%;transform:translateX(-50%);opacity:.16;pointer-events:none}
+.panel>*{position:relative}.panel>.mandala{position:absolute}
+.blessing{font-size:14px;color:#f6d9a8;letter-spacing:.02em;margin:0 0 6px}
+.blessing2{font-size:13.5px;color:#f3d6c6;margin:0 auto;max-width:330px;line-height:1.45}
+.title{font-size:clamp(34px,10vw,50px);line-height:1.08;margin:8px 0 16px;color:#ffe7b0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{display:block;text-decoration:none;color:#fff3e9;border:1px solid rgba(242,177,52,.45);border-radius:16px;padding:12px 6px 10px;background:rgba(255,255,255,.07)}
+.pc .n{display:block;font-size:clamp(18px,5.2vw,24px);line-height:1.2;color:#fff}
+.pc i{display:block;font-style:normal;font-size:12.5px;color:#f2b134;margin:2px 0}
+.pc small{display:block;margin-top:8px;font-size:12px;color:#f3d6c6}
+.dates{display:inline-block;margin-top:16px;padding:7px 16px;border:1px solid rgba(242,177,52,.6);border-radius:999px;font-weight:700;font-size:15px;color:#ffe7b0}
+.lotus{position:absolute;bottom:0;width:150px;height:auto;z-index:3;pointer-events:none}
+.lotus.l{left:-18px}.lotus.r{right:-18px;transform:scaleX(-1)}
 
 /* countdown */
 .count{margin:-22px auto 0;position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(74,11,17,.12);padding:14px 10px;text-align:center}
@@ -79,7 +81,7 @@ section{padding:34px 0 6px}
 
 /* timeline */
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:92px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(var(--gold) 0 6px,transparent 6px 11px)}
+.tl::before{content:"";position:absolute;left:92px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(var(--pink) 0 6px,transparent 6px 11px)}
 .ev{display:grid;grid-template-columns:80px 1fr;column-gap:26px;padding:10px 0;position:relative}
 .ev::before{content:"";position:absolute;left:85px;top:16px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe08a,var(--gold) 60%,#d27b05);box-shadow:0 0 0 4px var(--paper)}
 .ev .t{text-align:right;line-height:1.05}
@@ -140,9 +142,7 @@ footer p{margin:0 auto 14px;max-width:480px;font-size:15px;line-height:1.6}
 footer .small{font-size:13px;color:#c9a39a}
 
 @media(prefers-reduced-motion:no-preference){
-  .fl{animation:sway 3.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
-  @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-  .flame{animation:flick 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+    .flame{animation:flick 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
   @keyframes flick{to{transform:scale(.88,1.08)}}
 }
 </style>
@@ -150,43 +150,59 @@ footer .small{font-size:13px;color:#c9a39a}
 <body>
 
 <header class="hero">
-  <svg class="toran" viewBox="0 0 400 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="mg" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#e8890c"/></radialGradient>
-      <radialGradient id="rg" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ef6b5a"/><stop offset="1" stop-color="#b8232f"/></radialGradient>
-    </defs>
-    <path d="M0 6 Q100 30 200 6 T400 6" fill="none" stroke="#f6d9a8" stroke-width="1.5" opacity=".8"/>
-    <g id="tflowers"></g>
-  </svg>
-  <svg class="arch" viewBox="0 0 300 150" aria-hidden="true">
-    <defs><radialGradient id="glow" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="150" cy="118" rx="150" ry="40" fill="url(#glow)"/>
-    <path d="M40 140 V70 Q40 16 150 10 Q260 16 260 70 V140" fill="none" stroke="#f2b134" stroke-width="3"/>
-    <path d="M58 140 V74 Q58 32 150 26 Q242 32 242 74 V140" fill="none" stroke="#f6d9a8" stroke-width="1.2" opacity=".7"/>
-    <g fill="#f2b134"><circle cx="150" cy="10" r="5"/><circle cx="40" cy="140" r="4"/><circle cx="260" cy="140" r="4"/></g>
-    <!-- kalash -->
-    <g transform="translate(150 96)">
-      <path d="M-22 6 Q-30 30 0 34 Q30 30 22 6 Z" fill="#d9822b"/>
-      <path d="M-22 6 Q-30 30 0 34 Q30 30 22 6" fill="none" stroke="#ffd27a" stroke-width="1.5"/>
-      <rect x="-14" y="-2" width="28" height="9" rx="3" fill="#c0392b"/>
-      <path d="M-16 -2 Q-24 -16 -8 -12 Q-6 -22 0 -14 Q6 -22 8 -12 Q24 -16 16 -2 Z" fill="#3f8f3a"/>
-      <circle cx="0" cy="-18" r="9" fill="#a35a1c"/><path d="M-6 -24 Q0 -32 6 -24" fill="none" stroke="#7a3c10" stroke-width="2"/>
-      <text x="0" y="24" text-anchor="middle" font-size="14" fill="#ffe7b0" font-family="serif">卐</text>
-    </g>
-    <!-- diyas -->
-    <g transform="translate(84 132)"><path d="M-12 0 Q0 10 12 0 Z" fill="#d9822b"/><path class="flame" d="M0 -12 Q5 -4 0 0 Q-5 -4 0 -12" fill="#ffcc4d"/></g>
-    <g transform="translate(216 132)"><path d="M-12 0 Q0 10 12 0 Z" fill="#d9822b"/><path class="flame" d="M0 -12 Q5 -4 0 0 Q-5 -4 0 -12" fill="#ffcc4d"/></g>
-  </svg>
-  <div class="wrap">
-    <p class="blessing">।। श्री गणेशाय नमः ।।</p>
-    <p class="blessing2">श्रीमती रामकन्यादेवी – स्व. श्री&nbsp;रामचन्द्रजी मुन्दड़ा के सुपौत्र एवं सुपौत्री का</p>
-    <h1 class="title disp">मंगल परिणयोत्सव</h1>
-    <div class="pair">
-      <a href="#karyakram" data-c="0" class="pc"><span class="n disp">चि. निशान्त</span><i>संग</i><span class="n disp">सौ. कां. अपेक्षा</span><small>30 नवं – 2 दिसं · बस्सी</small></a>
-      <a href="#karyakram" data-c="1" class="pc"><span class="n disp">सौ. कां. काजल</span><i>संग</i><span class="n disp">चि. राहुल</span><small>4 – 5 दिसं · भीलवाड़ा</small></a>
+  <svg class="corner l" viewBox="0 0 110 110" aria-hidden="true"><use href="#flourish"/></svg>
+  <svg class="corner r" viewBox="0 0 110 110" aria-hidden="true"><use href="#flourish"/></svg>
+  <div class="archbox">
+    <svg class="cap" viewBox="20 0 320 170" preserveAspectRatio="none" aria-hidden="true"><path d="M20 170 L20 150 A14.0 14.0 0 0 1 24.3 123.0 A12.6 12.6 0 0 1 36.2 101.4 A12.4 12.4 0 0 1 53.8 84.6 A12.9 12.9 0 0 1 75.7 71.9 A13.3 13.3 0 0 1 100.2 62.7 A13.3 13.3 0 0 1 125.5 56.3 A12.7 12.7 0 0 1 150.0 52.0 C163 48 172 30 180 4 C188 30 197 48 210 52 A12.7 12.7 0 0 1 234.5 56.3 A13.3 13.3 0 0 1 259.8 62.7 A13.3 13.3 0 0 1 284.3 71.9 A12.9 12.9 0 0 1 306.2 84.6 A12.4 12.4 0 0 1 323.8 101.4 A12.6 12.6 0 0 1 335.7 123.0 A14.0 14.0 0 0 1 340.0 150.0 L340 170 Z" fill="#9c2430"/></svg>
+    <div class="panel">
+      <svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"><g id="mandala" fill="none" stroke="#f2b134" stroke-width="1.2"></g></svg>
+      <p class="blessing">।। श्री गणेशाय नमः ।।</p>
+      <p class="blessing2">श्रीमती रामकन्यादेवी – स्व. श्री&nbsp;रामचन्द्रजी मुन्दड़ा के सुपौत्र एवं सुपौत्री का</p>
+      <h1 class="title disp">मंगल परिणयोत्सव</h1>
+      <div class="pair">
+        <a href="#karyakram" data-c="0" class="pc"><span class="n disp">चि. निशान्त</span><i>संग</i><span class="n disp">सौ. कां. अपेक्षा</span><small>30 नवं – 2 दिसं · बस्सी</small></a>
+        <a href="#karyakram" data-c="1" class="pc"><span class="n disp">सौ. कां. काजल</span><i>संग</i><span class="n disp">चि. राहुल</span><small>4 – 5 दिसं · भीलवाड़ा</small></a>
+      </div>
+      <div class="dates">30 नवंबर – 5 दिसंबर 2026</div>
     </div>
-    <div class="dates">30 नवंबर – 5 दिसंबर 2026</div>
+    <svg class="lotus l" viewBox="0 0 160 120" aria-hidden="true"><use href="#lotusgrp"/></svg>
+    <svg class="lotus r" viewBox="0 0 160 120" aria-hidden="true"><use href="#lotusgrp"/></svg>
   </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="pet" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".55" stop-color="#f7a64a"/><stop offset="1" stop-color="#c62f3a"/></linearGradient>
+      <linearGradient id="pet2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#f2b134"/></linearGradient>
+      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fbf6a"/><stop offset="1" stop-color="#3f7a33"/></linearGradient>
+      <path id="petal" d="M0 0 C-11 -14 -9 -38 0 -52 C9 -38 11 -14 0 0Z"/>
+      <g id="lotus1">
+        <use href="#petal" fill="url(#pet)" transform="rotate(-62) scale(.8)"/><use href="#petal" fill="url(#pet)" transform="rotate(62) scale(.8)"/>
+        <use href="#petal" fill="url(#pet)" transform="rotate(-38) scale(.92)"/><use href="#petal" fill="url(#pet)" transform="rotate(38) scale(.92)"/>
+        <use href="#petal" fill="url(#pet2)" transform="rotate(-16)"/><use href="#petal" fill="url(#pet2)" transform="rotate(16)"/>
+        <use href="#petal" fill="url(#pet)" transform="scale(1.05)"/>
+      </g>
+      <g id="lotusgrp">
+        <ellipse cx="62" cy="108" rx="62" ry="16" fill="url(#leaf)"/>
+        <ellipse cx="118" cy="112" rx="40" ry="10" fill="#5d963f"/>
+        <path d="M62 108 L62 96" stroke="#2f6526" stroke-width="2"/>
+        <g transform="translate(58 104)"><use href="#lotus1"/></g>
+        <g transform="translate(118 108) scale(.62)"><use href="#lotus1"/></g>
+        <g transform="translate(18 110) scale(.5) rotate(-20)"><use href="#lotus1"/></g>
+      </g>
+      <g id="flourish" fill="none" stroke="#b8862b" stroke-width="2" stroke-linecap="round">
+        <path d="M8 100 C8 50 30 20 80 10"/>
+        <path d="M14 70 C30 62 40 48 36 36 C32 26 20 30 24 38"/>
+        <path d="M40 22 C52 30 64 30 70 22 C74 14 66 10 62 16"/>
+        <path d="M10 86 C22 86 30 92 30 102"/>
+        <g fill="#c62f3a" stroke="none">
+          <circle cx="80" cy="10" r="4"/><circle cx="8" cy="100" r="4"/>
+          <g transform="translate(26 44)"><circle r="3" fill="#ffd25a"/><circle cx="0" cy="-7" r="4"/><circle cx="6.6" cy="-2.2" r="4"/><circle cx="4" cy="5.7" r="4"/><circle cx="-4" cy="5.7" r="4"/><circle cx="-6.6" cy="-2.2" r="4"/><circle r="2.6" fill="#ffd25a"/></g>
+          <g transform="translate(52 22) scale(.7)"><circle cx="0" cy="-7" r="4"/><circle cx="6.6" cy="-2.2" r="4"/><circle cx="4" cy="5.7" r="4"/><circle cx="-4" cy="5.7" r="4"/><circle cx="-6.6" cy="-2.2" r="4"/><circle r="2.6" fill="#ffd25a"/></g>
+          <path d="M16 62 q6 -10 12 -2 q-6 6 -12 2z"/><path d="M64 26 q10 -2 8 8 q-8 0 -8 -8z"/>
+        </g>
+        <g stroke="#7aa35a" stroke-width="1.6"><path d="M20 80 q10 -4 14 4"/><path d="M58 14 q4 -8 12 -6"/></g>
+      </g>
+    </defs>
+  </svg>
 </header>
 
 <main class="wrap">
@@ -276,16 +292,15 @@ const FAMILY = [
 ];
 /* ===================== */
 
-/* toran flowers */
+/* mandala */
 {
-  let f = '';
-  for (let i = 0; i < 21; i++) {
-    const x = 8 + i * 19.2, t = (x % 200) / 200, y = 6 + 24 * 4 * t * (1 - t) * 0.5;
-    const len = 10 + (i % 3) * 6;
-    f += `<g class="fl" style="animation-delay:${(i % 6) * .25}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + len}" stroke="#3f8f3a" stroke-width="1.4"/>`
-      + `<circle cx="${x}" cy="${y + len + 6}" r="6" fill="url(#${i % 3 === 1 ? 'rg' : 'mg'})"/><circle cx="${x}" cy="${y + len + 6}" r="2" fill="#ffe7a3"/></g>`;
+  let g = '';
+  for (const [r, n, l] of [[40, 12, 26], [80, 16, 34], [125, 24, 40], [170, 32, 34]]) {
+    g += `<circle r="${r}"/>`;
+    for (let i = 0; i < n; i++) g += `<path transform="rotate(${360 / n * i})" d="M0 ${-r} C${-l / 3} ${-r - l / 2} ${-l / 5} ${-r - l} 0 ${-r - l} C${l / 5} ${-r - l} ${l / 3} ${-r - l / 2} 0 ${-r}"/>`;
   }
-  document.getElementById('tflowers').innerHTML = f;
+  g += '<circle r="12"/><circle r="198"/>';
+  document.getElementById('mandala').innerHTML = g;
 }
 
 const ts = (d, t) => Date.parse(d + 'T' + t + ':00+05:30');
@@ -337,7 +352,7 @@ daysEl.addEventListener('click', e => { const b = e.target.closest('button'); if
 renderDay(); setInterval(renderDay, 60e3);
 
 /* venues */
-const pin = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fde9c4"/><path d="M20 31s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z" fill="#7a1820"/><circle cx="20" cy="18" r="3" fill="#ffe7b0"/></svg>';
+const pin = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fde9c4"/><path d="M20 31s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z" fill="#7a1820"/><circle cx="20" cy="18" r="3" fill="#fff"/></svg>';
 document.getElementById('venues').innerHTML = Object.values(VENUES).map(v =>
   `<div class="venue">${pin}<b>${esc(v.n)}</b><span>${esc(v.a)}</span><a class="btn" href="${mapUrl(v.q)}">नक्शे में खोलें</a></div>`).join('');
 
