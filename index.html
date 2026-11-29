@@ -60,7 +60,7 @@ body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 /* countdown */
 .count{margin:-22px auto 0;position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(74,11,17,.12);padding:14px 10px;text-align:center}
 .count h2{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--muted)}
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .cd div b{display:block;font-size:clamp(26px,8vw,34px);line-height:1;color:var(--maroon);font-variant-numeric:tabular-nums}
 .cd div span{font-size:13px;color:var(--muted)}
 .cdmsg{font-size:18px;font-weight:700;color:var(--maroon);padding:6px 0}
@@ -328,9 +328,9 @@ function tick() {
   if (!nx) { head.textContent = 'मंगल परिणयोत्सव'; cd.innerHTML = nowLine + '<div class="cdmsg">नवदम्पतियों को आपके आशीर्वाद के लिए हार्दिक आभार</div>'; return; }
   head.innerHTML = `अगला कार्यक्रम<span class="cdname">${esc(nx.n)} <small>में</small></span>`;
   const ms = nx.t - now;
-  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), mi = Math.floor(ms % 36e5 / 6e4), se = Math.floor(ms % 6e4 / 1e3);
+  const h = Math.floor(ms / 36e5), mi = Math.floor(ms % 36e5 / 6e4), se = Math.floor(ms % 6e4 / 1e3);
   const [tt, pp] = fmt(nx.time);
-  cd.innerHTML = nowLine + `<div class="cd"><div><b>${d}</b><span>दिन</span></div><div><b>${h}</b><span>घंटे</span></div><div><b>${mi}</b><span>मिनट</span></div><div><b>${se}</b><span>सेकंड</span></div></div>`
+  cd.innerHTML = nowLine + `<div class="cd"><div><b>${h}</b><span>घंटे</span></div><div><b>${mi}</b><span>मिनट</span></div><div><b>${se}</b><span>सेकंड</span></div></div>`
     + `<div class="cdmeta">${esc(nx.who)} · ${esc(nx.wd)}, ${esc(nx.day)} · ${pp} ${tt} · ${esc(nx.v)}</div>`;
 }
 tick(); setInterval(tick, 1000);
