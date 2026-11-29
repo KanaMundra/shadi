@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "मुन्दड़ा परिवार · मंगल परिणयोत्सव",
+  "short_name": "शुभ विवाह",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf1",
+  "theme_color": "#5a0f15",
+  "lang": "hi",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
