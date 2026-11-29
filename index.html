@@ -53,6 +53,10 @@ body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .lotus{position:absolute;bottom:0;width:150px;height:auto;z-index:3;pointer-events:none}
 .lotus.l{left:-18px}.lotus.r{right:-18px;transform:scaleX(-1)}
 
+.cdname{display:block;font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:24px;color:var(--maroon);margin-top:2px}
+.cdname small{font-family:Mukta,sans-serif;font-size:15px;color:var(--muted)}
+.cdmeta{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.cdnow{display:inline-block;margin-bottom:8px;font-size:13.5px;background:var(--leaf);color:#fff;border-radius:999px;padding:2px 12px}
 /* countdown */
 .count{margin:-22px auto 0;position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(74,11,17,.12);padding:14px 10px;text-align:center}
 .count h2{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--muted)}
@@ -280,7 +284,6 @@ const COUPLES = [
  {days:DAYS_N, info:`<div class="cinfo"><div class="nm">चि. निशान्त<i>संग</i>सौ. कां. अपेक्षा</div><div class="pr"><div><b>सुपुत्र</b>श्रीमती संगीता – श्री&nbsp;बसन्तीलालजी मुन्दड़ा, बस्सी</div><div><b>सुपुत्री</b>श्रीमती पिंकी – श्री&nbsp;चन्द्रप्रकाशजी ईनाणी, गुढ़ानाथावतान (बुन्दी)</div></div></div>`},
  {days:DAYS_K, info:`<div class="cinfo"><div class="nm">सौ. कां. काजल<i>संग</i>चि. राहुल</div><div class="pr"><div><b>सुपुत्री</b>श्रीमती संगीता – श्री&nbsp;बसन्तीलालजी मुन्दड़ा, बस्सी</div><div><b>सुपुत्र</b>श्रीमती शारदादेवी – श्री&nbsp;प्रहलादरायजी मंत्री, गंगरार (चित्तौड़गढ़)</div></div></div>`}
 ];
-const MOMENTS = [['2026-12-02T19:00:00+05:30','निशान्त – अपेक्षा का शुभ विवाह (ताजा तोरण)'],['2026-12-05T10:15:00+05:30','काजल – राहुल का पाणिग्रहण संस्कार']];
 /* Family contacts: add people as ['नाम', 'रिश्ता / भूमिका', '10-digit number'] */
 const FAMILY = [
   {g:'मुन्दड़ा परिवार, बस्सी', people:[
@@ -311,16 +314,22 @@ const mapUrl = q => 'https://maps.google.com/?q=' + encodeURIComponent(q);
 
 /* countdown */
 const cd = document.getElementById('cd');
+const EVENTS = [[DAYS_N, 'निशान्त – अपेक्षा'], [DAYS_K, 'काजल – राहुल']]
+  .flatMap(([days, who]) => days.flatMap(x => x.ev.map(e => ({t: ts(x.d, e[0]), n: e[1], who, wd: x.wd, day: x.day, time: e[0], v: VENUES[x.v].n}))))
+  .sort((a, b) => a.t - b.t);
 function tick() {
   const now = Date.now();
-  const m = MOMENTS.find(x => Date.parse(x[0]) + 6 * 3600e3 > now);
   const head = document.querySelector('.count h2');
-  if (!m) { head.textContent = 'मंगल परिणयोत्सव'; cd.innerHTML = '<div class="cdmsg">नवदम्पतियों को आपके आशीर्वाद के लिए हार्दिक आभार</div>'; return; }
-  const ms = Date.parse(m[0]) - now;
-  if (ms <= 0) { head.textContent = m[1]; cd.innerHTML = '<div class="cdmsg">शुभ घड़ी आ गई ✦ पधारें</div>'; return; }
-  head.textContent = m[1] + ' में';
+  const nx = EVENTS.find(e => e.t > now);
+  const cur = [...EVENTS].reverse().find(e => e.t <= now && now - e.t < 90 * 60e3);
+  const nowLine = cur ? `<div class="cdnow">अभी चल रहा है: <b>${esc(cur.n)}</b></div>` : '';
+  if (!nx) { head.textContent = 'मंगल परिणयोत्सव'; cd.innerHTML = nowLine + '<div class="cdmsg">नवदम्पतियों को आपके आशीर्वाद के लिए हार्दिक आभार</div>'; return; }
+  head.innerHTML = `अगला कार्यक्रम<span class="cdname">${esc(nx.n)} <small>में</small></span>`;
+  const ms = nx.t - now;
   const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), mi = Math.floor(ms % 36e5 / 6e4), se = Math.floor(ms % 6e4 / 1e3);
-  cd.innerHTML = `<div class="cd"><div><b>${d}</b><span>दिन</span></div><div><b>${h}</b><span>घंटे</span></div><div><b>${mi}</b><span>मिनट</span></div><div><b>${se}</b><span>सेकंड</span></div></div>`;
+  const [tt, pp] = fmt(nx.time);
+  cd.innerHTML = nowLine + `<div class="cd"><div><b>${d}</b><span>दिन</span></div><div><b>${h}</b><span>घंटे</span></div><div><b>${mi}</b><span>मिनट</span></div><div><b>${se}</b><span>सेकंड</span></div></div>`
+    + `<div class="cdmeta">${esc(nx.who)} · ${esc(nx.wd)}, ${esc(nx.day)} · ${pp} ${tt} · ${esc(nx.v)}</div>`;
 }
 tick(); setInterval(tick, 1000);
 
